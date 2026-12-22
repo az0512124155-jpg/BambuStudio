@@ -85,6 +85,7 @@
 #include "GUI_Utils.hpp"
 #include "3DScene.hpp"
 #include "MainFrame.hpp"
+#include "McpServer.hpp"
 #include "slic3r/GUI/Widgets/WebView.hpp"
 #include "Plater.hpp"
 #include "GLCanvas3D.hpp"
@@ -3912,6 +3913,10 @@ bool GUI_App::on_init_inner()
     mainframe->topbar()->SaveNormalRect();
 #endif
     mainframe->Show(true);
+    if (const char* mcp_hidden = std::getenv("BAMBU_MCP_HIDDEN"); mcp_hidden && std::string(mcp_hidden) == "1") {
+        mainframe->Show(false);
+    }
+    McpServer::instance().start();
     BOOST_LOG_TRIVIAL(info) << "main frame firstly shown";
     perf_mark("Main window shown");
 
